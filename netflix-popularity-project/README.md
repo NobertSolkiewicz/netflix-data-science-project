@@ -2,15 +2,16 @@
 
 ## Project Overview
 
-This project analyzes the **Netflix Movies and TV Shows dataset** using Python and applies machine learning techniques to explore patterns in Netflix content.
+This project analyzes the **Netflix Movies and TV Shows dataset** and applies machine learning techniques to explore patterns in Netflix content.
 
-The goal of the project was to:
+The goals of the project were to:
 
-* understand the structure of the Netflix catalog
-* analyze genres, countries and content duration
+* explore the structure of the Netflix catalog
+* analyze genres, countries and release trends
+* perform feature engineering
 * build a machine learning model to predict whether a title is intended for adult audiences
 
-The project demonstrates a full **Data Science workflow**, including data exploration, cleaning, feature engineering and machine learning modeling.
+The project demonstrates a complete **Data Science workflow** from data exploration to model evaluation.
 
 ---
 
@@ -18,9 +19,9 @@ The project demonstrates a full **Data Science workflow**, including data explor
 
 Dataset used in this project:
 
-Netflix Movies and TV Shows Dataset (Kaggle)
+**Netflix Movies and TV Shows Dataset (Kaggle)**
 
-The dataset contains information about Netflix titles, including:
+The dataset contains information about Netflix titles including:
 
 * title
 * country
@@ -36,7 +37,7 @@ Total records: **~8800 titles**
 
 # Project Workflow
 
-The project follows a typical Data Science pipeline:
+The project follows a standard Data Science pipeline:
 
 1. Data Loading
 2. Exploratory Data Analysis (EDA)
@@ -51,34 +52,31 @@ The project follows a typical Data Science pipeline:
 
 Several analyses were performed to better understand the dataset.
 
-Key analyses included:
+### Genre Distribution
 
-* Genre distribution
-* Content production by country
-* Number of titles released per year
-* Movie duration distribution
-* Correlation heatmap of numerical features
+![Genre Distribution](images/genre_distribution.png)
 
-### Key Insights
+The dataset shows that **Dramas and International Movies are among the most common categories** on Netflix.
 
-Some important observations from the dataset:
+---
 
-* Drama and International Movies are among the most common genres.
-* The United States produces the largest number of Netflix titles.
-* Netflix content increased significantly after 2015.
-* Most movies have a duration between **90 and 110 minutes**.
+### Feature Correlation Heatmap
+
+![Heatmap](images/heatmap.png)
+
+The heatmap shows that the numerical features in the dataset have relatively weak correlations with each other, suggesting that each feature provides different information about the content.
 
 ---
 
 # Feature Engineering
 
-Several new features were created to improve the dataset:
+Several new features were created:
 
 * **movie_age** – number of years since release
 * **movie_duration_minutes** – duration of movies in minutes
 * **tv_seasons** – number of seasons for TV shows
 
-These features allowed the machine learning model to use structured numerical information.
+These features provide structured numerical information that can be used by machine learning models.
 
 ---
 
@@ -86,21 +84,19 @@ These features allowed the machine learning model to use structured numerical in
 
 Two models were explored in this project.
 
-### Baseline Model
+## Baseline Model
 
-A baseline model was created to classify:
+A baseline model was built to classify:
 
 **Movie vs TV Show**
 
-Due to strong signals in the dataset (movies have duration, TV shows have seasons), the model achieved perfect accuracy.
-
-This highlighted the importance of careful feature selection.
+Because movies have duration and TV shows have seasons, the model achieved perfect accuracy, demonstrating how strong signals in the dataset can make a problem trivial.
 
 ---
 
-### Adult Content Prediction
+## Adult Content Prediction
 
-A second model was built to predict whether a title is intended for adult audiences.
+A second model was created to predict whether a title is intended for **adult audiences**.
 
 Adult content was defined as titles with ratings:
 
@@ -108,7 +104,7 @@ Adult content was defined as titles with ratings:
 * R
 * NC-17
 
-The model used the following features:
+Features used by the model:
 
 * movie_duration_minutes
 * tv_seasons
@@ -126,10 +122,77 @@ The model achieved an accuracy of approximately:
 
 **0.57**
 
-This is slightly better than the baseline accuracy (~0.54).
+This result is slightly better than a naive baseline (~0.54).
 
-The confusion matrix shows that the model tends to misclassify adult content as non-adult content.
+### Confusion Matrix
 
-This suggests that the current features do not strongly capture the characteristics of adult content.
+![Confusion Matrix](images/confusion_matrix.png)
 
-Additional features such as **genre or textual data** would li
+The confusion matrix shows that the model frequently misclassifies adult titles as non-adult content.
+
+This indicates that the current features do not strongly capture the characteristics of adult content.
+
+---
+
+### Feature Importance
+
+![Feature Importance](images/feature_importance.png)
+
+Feature importance analysis shows that the model relies primarily on **content duration and number of seasons**, while movie age has a smaller influence.
+
+---
+
+# Technologies Used
+
+The project was built using:
+
+* Python
+* pandas
+* matplotlib
+* seaborn
+* scikit-learn
+
+---
+
+# Project Structure
+
+Example repository structure:
+
+netflix-data-science-project/
+
+data/
+notebooks/
+images/
+README.md
+.gitignore
+
+---
+
+# How to Run the Project
+
+1. Clone the repository
+
+2. Install dependencies
+
+pip install pandas matplotlib seaborn scikit-learn
+
+3. Open the notebook
+
+Run the notebook step by step to reproduce the analysis and machine learning model.
+
+---
+
+# Future Improvements
+
+Possible improvements for the project include:
+
+* using genre as a machine learning feature
+* applying NLP techniques to the description column
+* testing additional machine learning models
+* improving feature engineering
+
+---
+
+# Author
+
+Data Science portfolio project created as part of Python and Machine Learning practice.
